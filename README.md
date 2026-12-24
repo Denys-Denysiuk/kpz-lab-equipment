@@ -36,3 +36,14 @@ Python 3.12, FastAPI, SQLAlchemy, pytest, Ruff, GitHub Actions, Docker.
 ## Автор
 
 Денисюк Денис, група 33-ІП
+
+## Розроблення
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+ruff check
+ruff format --check
+```

@@ -1,12 +1,24 @@
 {
     "name": "kpz-lab-equipment",
     "image": "mcr.microsoft.com/devcontainers/python:3.12",
+    "postCreateCommand": "python -m venv .venv && .venv/bin/pip install -e '.[dev]'",
     "customizations": {
         "vscode": {
             "extensions": [
                 "ms-python.python",
                 "charliermarsh.ruff"
-            ]
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+                "[python]": {
+                    "editor.defaultFormatter": "charliermarsh.ruff",
+                    "editor.formatOnSave": true,
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll": "explicit",
+                        "source.organizeImports": "explicit"
+                    }
+                }
+            }
         }
     }
 }
