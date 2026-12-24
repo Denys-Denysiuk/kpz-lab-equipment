@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab-equipment"
+version = "0.1.0"
+description = "Облік видачі лабораторного обладнання"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle: стиль PEP 8
+    "W",   # pycodestyle: попередження (пробіли в кінці рядків тощо)
+    "F",   # Pyflakes: невикористані імпорти, невизначені імена
+    "I",   # isort: порядок імпортів
+    "N",   # pep8-naming: угоди іменування
+    "B",   # flake8-bugbear: типові пастки
+    "UP",  # pyupgrade: сучасний синтаксис Python
+    "D",   # pydocstyle: рядки документації (PEP 257)
+]
+ignore = ["D107"]  # параметри __init__ описуємо в рядку документації класу
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+"practice/**/test_*.py" = ["D"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "practice"]
