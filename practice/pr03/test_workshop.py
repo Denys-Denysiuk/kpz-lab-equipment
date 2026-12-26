@@ -16,14 +16,12 @@ SCREEN = ("Матриця 15.6", 3600.0)
 
 def make_order(kind=2, hours=2, parts=(), urgent=False, days=0):
     return workshop.Order(
-        "Олена Коваль",
-        "+380501112233",
-        "olena@example.com",
-        kind,
-        hours,
-        list(parts),
-        urgent,
-        days,
+        client=workshop.Client("Олена Коваль", "+380501112233", "olena@example.com"),
+        kind=workshop.ServiceKind(kind),
+        hours=hours,
+        parts=[workshop.Part(name, price) for name, price in parts],
+        is_urgent=urgent,
+        storage_days=days,
     )
 
 
