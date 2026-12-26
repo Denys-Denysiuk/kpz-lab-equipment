@@ -1,5 +1,17 @@
 """Рахунки навчальної майстерні з ремонту ноутбуків."""
 
+DIAGNOSTICS_PRICE = 200
+REPAIR_HOURLY_RATE = 350
+CLEANING_PRICE = 300
+
+PARTS_DISCOUNT_THRESHOLD = 5000
+PARTS_DISCOUNT_RATE = 0.05
+
+URGENT_MARKUP_RATE = 0.25
+
+FREE_STORAGE_DAYS = 7
+STORAGE_DAILY_RATE = 20
+
 
 class Order:
     """Замовлення на ремонт."""
@@ -15,30 +27,37 @@ class Order:
         self.days = days  # скільки днів готове замовлення чекає на видачу
 
 
+def work_cost(order):
+    """Рахує вартість роботи."""
+    if order.kind == 1:
+        return DIAGNOSTICS_PRICE
+    elif order.kind == 2:
+        return order.hours * REPAIR_HOURLY_RATE
+    elif order.kind == 3:
+        return CLEANING_PRICE
+
+
+def parts_cost(order):
+    """Рахує вартість деталей з урахуванням знижки."""
+    cost = sum(p[1] for p in order.parts)
+    if cost > PARTS_DISCOUNT_THRESHOLD:
+        cost -= cost * PARTS_DISCOUNT_RATE
+    return cost
+
+
+def storage_cost(order):
+    """Рахує плату за зберігання понад безплатний строк."""
+    if order.days > FREE_STORAGE_DAYS:
+        return (order.days - FREE_STORAGE_DAYS) * STORAGE_DAILY_RATE
+    return 0
+
+
 def order_total(order):
     """Рахує повну вартість замовлення."""
-    # рахуємо роботу
-    if order.kind == 1:
-        x = 200
-    elif order.kind == 2:
-        x = order.hours * 350
-    elif order.kind == 3:
-        x = 300
-    # рахуємо деталі
-    y = 0
-    for p in order.parts:
-        y = y + p[1]
-    # знижка на деталі
-    if y > 5000:
-        y = y - y * 0.05
-    # терміновість
-    x = x + y
+    subtotal = work_cost(order) + parts_cost(order)
     if order.urgent:
-        x = x + x * 0.25
-    # зберігання
-    if order.days > 7:
-        x = x + (order.days - 7) * 20
-    return x
+        subtotal += subtotal * URGENT_MARKUP_RATE
+    return subtotal + storage_cost(order)
 
 
 def invoice(order, mode):
