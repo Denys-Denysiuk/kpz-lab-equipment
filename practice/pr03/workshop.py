@@ -15,8 +15,8 @@ class Order:
         self.days = days  # скільки днів готове замовлення чекає на видачу
 
 
-def invoice(order, mode):
-    """Формує рахунок: mode = 1 - текст для клієнта, 2 - рядок журналу."""
+def order_total(order):
+    """Рахує повну вартість замовлення."""
     # рахуємо роботу
     if order.kind == 1:
         x = 200
@@ -38,7 +38,12 @@ def invoice(order, mode):
     # зберігання
     if order.days > 7:
         x = x + (order.days - 7) * 20
-    # x = x + x * 0.2  # ПДВ, поки не потрібно
+    return x
+
+
+def invoice(order, mode):
+    """Формує рахунок: mode = 1 - текст для клієнта, 2 - рядок журналу."""
+    x = order_total(order)
     if mode == 1:
         text = "Клієнт: " + order.client + ", тел. " + order.phone + "\n"
         for p in order.parts:
@@ -51,30 +56,4 @@ def invoice(order, mode):
 
 def monthly_total(orders):
     """Рахує загальну суму за всіма замовленнями місяця."""
-    total = 0
-    for order in orders:
-        if order.kind == 1:
-            x = 200
-        elif order.kind == 2:
-            x = order.hours * 350
-        elif order.kind == 3:
-            x = 300
-        y = 0
-        for p in order.parts:
-            y = y + p[1]
-        if y > 5000:
-            y = y - y * 0.05
-        x = x + y
-        if order.urgent:
-            x = x + x * 0.25
-        if order.days > 7:
-            x = x + (order.days - 7) * 20
-        total = total + x
-    return round(total, 2)
-
-
-def old_discount(order):
-    """Стара знижка постійним клієнтам."""
-    if order.client in ["Іван", "Олена"]:
-        return 0.1
-    return 0
+    return round(sum(order_total(order) for order in orders), 2)
