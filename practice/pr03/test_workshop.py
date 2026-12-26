@@ -77,3 +77,9 @@ def test_monthly_total():
 
 def test_monthly_total_without_orders():
     assert workshop.monthly_total([]) == 0
+
+
+def test_unknown_kind_is_rejected():
+    client = workshop.Client("Іван", "", "")
+    with pytest.raises(ValueError):
+        workshop.Order(client=client, kind=9)
