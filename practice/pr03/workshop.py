@@ -85,16 +85,17 @@ class Order:
         return subtotal + self.storage_cost()
 
 
-def invoice(order: Order, mode: int) -> str:
-    """Формує рахунок: mode = 1 - текст для клієнта, 2 - рядок журналу."""
-    total = order.total()
-    if mode == 1:
-        text = f"Клієнт: {order.client.name}, тел. {order.client.phone}\n"
-        for part in order.parts:
-            text += f"  {part.name}: {part.price:.2f} грн\n"
-        text += f"До сплати: {total:.2f} грн"
-        return text
-    return f"{order.client.name};{int(order.kind)};{total:.2f}"
+def client_invoice(order: Order) -> str:
+    """Формує текстовий рахунок для клієнта."""
+    lines = [f"Клієнт: {order.client.name}, тел. {order.client.phone}"]
+    lines.extend(f"  {part.name}: {part.price:.2f} грн" for part in order.parts)
+    lines.append(f"До сплати: {order.total():.2f} грн")
+    return "\n".join(lines)
+
+
+def journal_line(order: Order) -> str:
+    """Формує рядок журналу для замовлення."""
+    return f"{order.client.name};{int(order.kind)};{order.total():.2f}"
 
 
 def monthly_total(orders: list[Order]) -> float:

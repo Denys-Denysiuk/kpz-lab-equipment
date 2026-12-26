@@ -26,11 +26,11 @@ def make_order(kind=2, hours=2, parts=(), urgent=False, days=0):
 
 
 def client_text(order):
-    return workshop.invoice(order, 1)
+    return workshop.client_invoice(order)
 
 
 def journal_line(order):
-    return workshop.invoice(order, 2)
+    return workshop.journal_line(order)
 
 
 # --- тести: очікувані значення не змінюються ---
