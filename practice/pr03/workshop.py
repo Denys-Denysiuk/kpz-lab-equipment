@@ -1,8 +1,24 @@
 """Рахунки навчальної майстерні з ремонту ноутбуків."""
 
+from enum import IntEnum
+
+
+class ServiceKind(IntEnum):
+    """Вид послуги майстерні."""
+
+    DIAGNOSTICS = 1
+    REPAIR = 2
+    CLEANING = 3
+
+
 DIAGNOSTICS_PRICE = 200
 REPAIR_HOURLY_RATE = 350
 CLEANING_PRICE = 300
+
+FIXED_SERVICE_PRICES = {
+    ServiceKind.DIAGNOSTICS: DIAGNOSTICS_PRICE,
+    ServiceKind.CLEANING: CLEANING_PRICE,
+}
 
 PARTS_DISCOUNT_THRESHOLD = 5000
 PARTS_DISCOUNT_RATE = 0.05
@@ -20,21 +36,18 @@ class Order:
         self.client = client
         self.phone = phone
         self.email = email
-        self.kind = kind  # 1 - діагностика, 2 - ремонт, 3 - чищення
+        self.kind = kind
         self.hours = hours
-        self.parts = parts  # список пар (назва, ціна)
+        self.parts = parts
         self.urgent = urgent
-        self.days = days  # скільки днів готове замовлення чекає на видачу
+        self.days = days
 
 
 def work_cost(order):
     """Рахує вартість роботи."""
-    if order.kind == 1:
-        return DIAGNOSTICS_PRICE
-    elif order.kind == 2:
+    if order.kind == ServiceKind.REPAIR:
         return order.hours * REPAIR_HOURLY_RATE
-    elif order.kind == 3:
-        return CLEANING_PRICE
+    return FIXED_SERVICE_PRICES[order.kind]
 
 
 def parts_cost(order):
@@ -62,15 +75,15 @@ def order_total(order):
 
 def invoice(order, mode):
     """Формує рахунок: mode = 1 - текст для клієнта, 2 - рядок журналу."""
-    x = order_total(order)
+    total = order_total(order)
     if mode == 1:
         text = "Клієнт: " + order.client + ", тел. " + order.phone + "\n"
         for p in order.parts:
             text = text + "  " + p[0] + ": " + f"{p[1]:.2f}" + " грн\n"
-        text = text + "До сплати: " + f"{x:.2f}" + " грн"
+        text = text + "До сплати: " + f"{total:.2f}" + " грн"
         return text
     else:
-        return order.client + ";" + str(order.kind) + ";" + f"{x:.2f}"
+        return order.client + ";" + str(order.kind) + ";" + f"{total:.2f}"
 
 
 def monthly_total(orders):
