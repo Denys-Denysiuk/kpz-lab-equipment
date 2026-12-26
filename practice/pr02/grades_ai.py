@@ -70,4 +70,3 @@ def report(students: list[Student]) -> str:
         for student in students
         for avg, grade in [student.result()]
     )
-    

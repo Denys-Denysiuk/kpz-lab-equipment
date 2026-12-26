@@ -16,4 +16,3 @@ import pytest
 )
 def test_bonus(ratings, activity, expected):
     assert fragments.bonus(ratings, activity) == expected
-    
